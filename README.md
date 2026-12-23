@@ -2,6 +2,10 @@
 
 Inspect a change in speech timbre at one instant, compare it across slices and audition a bounded correction. The tool works offline on an existing recording. It needs no speech model, speaker profile or training corpus.
 
+[Read the technical report, v1.3 (PDF)](https://github.com/jkdkr2439/Spectral-Slices/releases/download/report-v1.3/Spectral-Slices-print.pdf) · [Release page](https://github.com/jkdkr2439/Spectral-Slices/releases/tag/report-v1.3)
+
+Two sentences sounded as if the narrator had switched microphones. Their RMS levels differed by just 0.08 dB, while the ratio of midrange to bass changed by 5.56 dB. The report follows that observation through the slice geometry, the array implementation and a test of what happens when speech drifts out of alignment.
+
 ## Run from this directory
 
 Use Python 3.10+ with NumPy, SciPy and SoundFile. The listening-pair command also needs FFmpeg with the loudnorm filter. A local environment is recommended.
