@@ -2,9 +2,17 @@
 
 Inspect a change in speech timbre at one instant, compare it across slices and audition a bounded correction. The tool works offline on an existing recording. It needs no speech model, speaker profile or training corpus.
 
-[Read the technical report, v1.3 (PDF)](https://github.com/jkdkr2439/Spectral-Slices/releases/download/report-v1.3/Spectral-Slices-print.pdf) · [Release page](https://github.com/jkdkr2439/Spectral-Slices/releases/tag/report-v1.3)
+[Technical report v1.3 with audio (PDF)](https://github.com/jkdkr2439/Spectral-Slices/releases/download/report-v1.3/Spectral-Slices.pdf) · [Print PDF](https://github.com/jkdkr2439/Spectral-Slices/releases/download/report-v1.3/Spectral-Slices-print.pdf) · [Offline player, measurements and scripts (ZIP)](https://github.com/jkdkr2439/Spectral-Slices/releases/download/report-v1.3/Spectral-Slices-report.zip)
 
 Two sentences sounded as if the narrator had switched microphones. Their RMS levels differed by just 0.08 dB, while the ratio of midrange to bass changed by 5.56 dB. The report follows that observation through the slice geometry, the array implementation and a test of what happens when speech drifts out of alignment.
+
+### Listen in order
+
+1. [The original Vietnamese recording](https://github.com/jkdkr2439/Spectral-Slices/releases/download/report-v1.3/01-Original.wav) — Listen for the change at 3.85 seconds that prompted the investigation.
+2. [The Vietnamese editing example](https://github.com/jkdkr2439/Spectral-Slices/releases/download/report-v1.3/02-Pond-CD.wav) — Compare the last two words, “cái ao”, in C and D.
+3. [The English illustration](https://github.com/jkdkr2439/Spectral-Slices/releases/download/report-v1.3/03-English-30-130.wav) — Hear one take at 30% and 130% of its original presence-to-bass power ratio. Both versions measure −17.38 LUFS.
+
+If your PDF viewer hides attachments, extract the [report package](https://github.com/jkdkr2439/Spectral-Slices/releases/tag/report-v1.3) and open `Listen.html`.
 
 ## Run from this directory
 
