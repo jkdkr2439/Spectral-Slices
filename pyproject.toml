@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spectral-slices"
+version = "0.1.0"
+description = "Inspect time-local spectral balance and audition bounded EQ in speech"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24","scipy>=1.10","soundfile>=0.12"]
+readme = "README.md"
+
+[project.scripts]
+spectral-slices = "spectral_slices.__main__:main"
+
+[tool.setuptools]
+packages = ["spectral_slices"]
