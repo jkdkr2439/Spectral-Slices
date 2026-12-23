@@ -33,6 +33,13 @@ def main():
             c.add_argument("--start", type=float, default=0.0)
         elif action == "pair":
             c.add_argument("--ffmpeg", default="ffmpeg")
+            c.add_argument(
+                "--low",
+                type=int,
+                choices=(30, 70),
+                default=30,
+                help="First ratio in percent of the input (default 30)",
+            )
         else:
             c.add_argument("--seconds", type=float, choices=(0.5, 1, 2), default=0.5)
             c.add_argument("--reference", type=Path)
@@ -55,7 +62,7 @@ def main():
         np.save(d / "levels.npy", levels)
         report.update(start=a.start, sample_peak_scale=scale)
     elif a.action == "pair":
-        y = pair(x, a.ffmpeg)
+        y = pair(x, a.ffmpeg, low=a.low)
         d.mkdir(parents=True, exist_ok=True)
         ref = ratio(x)
         report.update(reference_ratio=ref, reference_lufs=loudness(x, a.ffmpeg))
@@ -70,10 +77,18 @@ def main():
                 delta_db=float(10 * np.log10(r / ref)),
                 lufs=loudness(w, a.ffmpeg),
             )
+        report["delta_ratio_dB"] = float(
+            10 * np.log10(report["130"]["ratio"] / report[str(a.low)]["ratio"])
+        )
+        report["gap_ms"] = 200
         sf.write(
-            d / "70-130.wav",
+            d / f"{a.low}-130.wav",
             np.vstack(
-                [read(d / "70.wav"), np.zeros((9600, x.shape[1])), read(d / "130.wav")]
+                [
+                    read(d / f"{a.low}.wav"),
+                    np.zeros((9600, x.shape[1])),
+                    read(d / "130.wav"),
+                ]
             ),
             RATE,
             "PCM_24",

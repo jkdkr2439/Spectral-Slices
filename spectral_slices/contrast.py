@@ -73,12 +73,22 @@ def tilt(x, factor):
     return apply(db)
 
 
-def pair(x, ffmpeg="ffmpeg", target=-17.4):
+def pair(x, ffmpeg="ffmpeg", target=-17.4, low=30):
+    if low not in (30, 70):
+        raise ValueError("Choose 30 or 70 percent for the first sample")
     if len(x) < RATE * 0.4:
         raise ValueError("Need at least 400 ms for loudness matching")
     out = {}
-    for k in (70, 130):
+    for k in (low, 130):
         y = tilt(x, k / 100)
         out[k] = y * 10 ** ((target - loudness(y, ffmpeg)) / 20)
+    # Match the strong contrast to the measured level of the unchanged high take.
+    if low == 30:
+        anchor = loudness(out[130], ffmpeg)
+        for _ in range(3):
+            delta = anchor - loudness(out[low], ffmpeg)
+            if abs(delta) < 0.01:
+                break
+            out[low] *= 10 ** (delta / 20)
     peak = max(abs(resample_poly(y, 4, 1, axis=0)).max() for y in out.values())
     return {k: y * min(1, 0.87 / peak) for k, y in out.items()}

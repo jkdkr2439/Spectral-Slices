@@ -63,7 +63,7 @@ class Tests(unittest.TestCase):
         np.testing.assert_array_equal(y[:, 0], y[:, 1])
 
     def test_target(self):
-        for r in [0.7, 1.3]:
+        for r in [0.3, 0.7, 1.3]:
             y = tilt(self.x, r)
             self.assertEqual(self.x.shape, y.shape)
             self.assertAlmostEqual(ratio(y) / ratio(self.x), r, places=6)

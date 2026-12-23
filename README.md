@@ -50,7 +50,7 @@ Compare an aligned dry file with the edited input. The recordings must have the 
 
 ### Listening pair
 
-For a short audible phrase, `pair` produces 70.wav, 130.wav, 70-130.wav and a measurement report. Use `--ffmpeg PATH` if needed. A smooth whole-file tilt targets 0.70 and 1.30 times the original ratio of 1,500–4,500 Hz power to 80–300 Hz power. Welch estimates use 60 ms windows and 5 ms hops. The command matches integrated loudness and leaves common peak headroom. These percentages describe a physical power ratio. Perceived clarity depends on speech, playback and the listener.
+For a short audible phrase, `pair` produces 30.wav, 130.wav, 30-130.wav and a measurement report. Use `--low 70` for a subtler comparison or `--ffmpeg PATH` to select the executable. A smooth whole-file tilt targets 0.30 and 1.30 times the original ratio of 1,500–4,500 Hz power to 80–300 Hz power. The default pair spans 6.37 dB in that ratio. Welch estimates use 60 ms windows and 5 ms hops. The command matches integrated loudness and leaves common peak headroom. These percentages describe a physical power ratio. Perceived clarity depends on speech, playback and the listener.
 
 ### Limits
 
